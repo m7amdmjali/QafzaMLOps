@@ -1,8 +1,7 @@
 from src.config import RAW_DATA_PATH
 import kagglehub
-
-path = kagglehub.dataset_download(
-    "olistbr/brazilian-ecommerce",
-    output_dir=str(RAW_DATA_PATH)
-)
-print(path)
+def download_dataset(dataset_name:str):
+    path = kagglehub.dataset_download(
+        dataset_name,
+        output_dir=str(RAW_DATA_PATH)
+    )
