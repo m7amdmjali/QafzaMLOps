@@ -1,5 +1,5 @@
 import sqlite3
-from src.config.paths import DATABASE_PATH
+from src.config import DATABASE_PATH
 class SQLiteDatabase:
     def __init__(self):
         self.conn = None

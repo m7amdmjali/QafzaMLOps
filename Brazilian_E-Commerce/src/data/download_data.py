@@ -1,4 +1,4 @@
-from src.config.paths import RAW_DATA_PATH
+from src.config import RAW_DATA_PATH
 import kagglehub
 
 path = kagglehub.dataset_download(
