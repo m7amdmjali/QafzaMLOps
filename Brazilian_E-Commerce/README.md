@@ -105,8 +105,7 @@ database/olist.db
 
 ## Data Download
 
-`download_data.py`
-
+[download_data.py](src/data/download_data.py)
 Responsible for downloading the dataset from Kaggle and storing the raw files inside:
 
 ```
@@ -117,7 +116,7 @@ datasets/raw/
 
 ## Data Loading
 
-`data_loader.py`
+[data_loader.py](src/data/data_loader.py)
 
 The `DataLoader` class:
 
@@ -140,7 +139,7 @@ Example:
 
 ## Database Creation
 
-`database.py`
+[database.py](src/data/database.py)
 
 The `SQLiteDatabase` class converts the loaded DataFrames into SQLite tables.
 
