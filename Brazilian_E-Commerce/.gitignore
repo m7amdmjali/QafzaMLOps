@@ -1,0 +1,7 @@
+.vscode
+__pycache__
+datasets/raw/*.csv
+datasets/processed/*.csv
+database/*.db
+Ml_models/*.py
+notes.txt
