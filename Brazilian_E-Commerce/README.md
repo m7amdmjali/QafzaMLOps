@@ -12,8 +12,6 @@ The project follows a modular structure to separate data downloading, loading, d
 This project was developed as part of the Qafza MLOps Training Track.
 It represents a practical task focused on building a data pipeline for the Brazilian E-Commerce dataset.
 
----
-
 ## Dataset
 
 The project uses the **Brazilian E-Commerce Public Dataset by Olist**.
@@ -34,6 +32,47 @@ Main entities:
 
 ---
 
+## Problem Definition
+
+The main objective of this project is to build a machine learning solution that predicts whether an order will be delivered **late or on time**.
+
+The target is determined by comparing:
+
+- `order_delivered_customer_date`
+- `order_estimated_delivery_date`
+
+An order is considered:
+
+- **Late** → actual delivery date is later than the estimated delivery date.
+- **On-time** → actual delivery date is on or before the estimated delivery date.
+
+Orders without the required delivery dates cannot be assigned a target and will be handled in later data preparation stages.
+
+---
+
+## Database Relationships
+
+The main relationships between the dataset tables are based on the following identifiers:
+
+```text
+customers
+    |
+    | customer_id
+    v
+orders
+    |
+    | order_id
+    v
+order_items
+   /       \
+  /         \
+ /           \
+product_id  seller_id
+ |            |
+ v            v
+products     sellers
+```
+---
 ## Project Structure
 
 ```text
@@ -160,7 +199,20 @@ contains the following tables:
 - order_reviews
 - geolocation
 - product_category_name_translation
+---
+## Database Verification
+The SQLite database was verified in [02_database.ipynb](notebooks/02_database.ipynb)
 
+The verification process coverd :
+- Checking all database tables.
+- Inspecting table schemas.
+- Checking row counts.
+- Previewing table contents.
+- Verifying key columns and their uniqueness.
+- Checking relationships using orphan-record queries.
+- Testing SQL joins between related tables.
+- Inspecting delivery-related fields and the prediction target.
+- Considering potential data leakage.
 ---
 
 # How to Run
