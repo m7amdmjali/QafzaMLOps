@@ -1,2 +1,2 @@
 from .data_loader import DataLoader
-from .database import SQLiteDatabase
+from .database import SQLiteDatabase, PostgreSQLDatabase
