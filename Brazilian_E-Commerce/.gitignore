@@ -6,3 +6,4 @@ database/*.db
 Ml_models/*.py
 notes.txt
 notebooks/01_EDA.ipynb
+.env
